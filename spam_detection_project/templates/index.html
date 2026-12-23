@@ -1,0 +1,39 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Spam Detection</title>
+</head>
+<body>
+    <h1>AI Spam Detection System</h1>
+    <p>Your Flask application is working successfully!</p>
+
+    <form id="spamForm">
+        <textarea id="message" placeholder="Enter your message here..." required></textarea>
+        <br><br>
+        <button type="submit">Check Message</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        document.getElementById("spamForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const message = document.getElementById("message").value;
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: message})
+            });
+
+            const data = await response.json();
+            document.getElementById("result").textContent =
+                data.prediction || data.error || "Prediction unavailable";
+        });
+    </script>
+</body>
+</html>
